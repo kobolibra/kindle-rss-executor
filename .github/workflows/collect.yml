@@ -1,9 +1,12 @@
 name: RSS Collector (public executor)
 
 on:
-  schedule:
-    # UTC 02:35, 08:35, 14:35, 20:35 = Asia/Shanghai 10:35, 16:35, 22:35, 04:35.
-    - cron: "35 2,8,14,20 * * *"
+  # Production dispatch is owned by Muse crons at 05:00, 07:00, 15:30 and
+  # 17:00 Asia/Shanghai, 15 minutes before each reading-editor round
+  # (GitHub's schedule event fired only ~1-2 of the configured 4 runs a day,
+  # at random times). Keep workflow_dispatch for the Muse trigger, the
+  # console's per-feed collection and explicit manual runs. Note the
+  # dry_run input defaults to true; production dispatch passes false.
   workflow_dispatch:
     inputs:
       dry_run:
