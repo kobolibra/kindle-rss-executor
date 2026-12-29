@@ -4,7 +4,7 @@ A public GitHub Actions execution project for RSS collection, EPUB generation, a
 
 ## Workflows
 
-- **Collector:** runs four daily collection windows at 04:35, 10:35, 16:35, and 22:35 Asia/Shanghai, with manual feed selection and inspection support.
+- **Collector:** is dispatched by Muse around 05:00, 07:00, 15:30, and 17:00 Asia/Shanghai, before the four reading-editor rounds. The public executor retains manual feed selection and inspection support. Production collection passes `dry_run=false` explicitly; the manual workflow input defaults to `true`.
 - **Digest:** is triggered by an external scheduled task at 07:35 and 17:35 Asia/Shanghai, with manual `workflow_dispatch` also available. Production runs use `dry_run=false`; use `dry_run=true` only for an intentional inspection run.
 
 Both workflows share a state-writer concurrency lock and avoid publishing operational data as workflow artifacts.
